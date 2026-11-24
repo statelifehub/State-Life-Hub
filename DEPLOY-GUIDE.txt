@@ -1,0 +1,47 @@
+STATE LIFE HUB – DEPLOYMENT GUIDE
+=================================
+
+IMPORTANT – KEEP YOUR EXISTING DATA
+-----------------------------------
+Your records live inside the browser of each device, tied to the website address (URL) you use.
+* Upload this package to the SAME Netlify site / GitHub Pages address you already use. Your records
+  will appear automatically and are upgraded safely (nothing is deleted or reset).
+* If you use a NEW address, nothing is lost – but the new address starts empty. On the old address
+  open Backup > "Download backup (.json)", then on the new address open Backup > Restore.
+* Data is NOT synced between devices (phone / computer). To move data, download a backup on one
+  device and restore it on the other.
+* Before you upgrade, download one backup from the old app as an extra precaution.
+* The app also keeps a "pre-upgrade backup" of your old data on the device (Backup page).
+
+OPTION A – NETLIFY (easiest)
+----------------------------
+1. Log in to netlify.com > your existing site > Deploys.
+2. Drag and drop the UNZIPPED folder (the one containing index.html) onto the Deploys page.
+   (For a new site: Add new site > Deploy manually > drop the folder.)
+3. Open the site address on your phone / computer.
+
+OPTION B – GITHUB PAGES
+-----------------------
+1. Upload ALL files from this folder to the root of your repository (replace the old files).
+2. Settings > Pages > Deploy from branch > main > /(root).
+3. Open https://<your-name>.github.io/<repo>/ (keep the trailing slash).
+
+INSTALL THE APP
+---------------
+* Android (Chrome): open the site > menu (⋮) > "Install app" / "Add to Home screen".
+* Windows (Chrome / Edge): open the site > click the install icon at the right of the address bar
+  (or menu > "Install State Life Hub").
+* After the first successful load the app works with NO internet. After you upload a new version,
+  open the app once while online; it updates itself the next time you open it.
+
+RECEIPTS
+--------
+Policy > "Receipt / Payment Record" opens a preview with: Download Receipt (PDF), Print Receipt, Cancel.
+The PDF is created inside the app (works offline, no online service). It is your PERSONAL payment
+record – not an official State Life receipt – and says so in its disclaimer.
+
+FILES IN THIS PACKAGE
+---------------------
+index.html (app) · pdf.js (built-in PDF maker) · sw.js (offline service worker) · manifest.json
+logo.png / logo-receipt.jpg (logo) · icon-192.png, icon-512.png, icon-maskable-512.png (app icons)
+netlify.toml, _headers (Netlify) · .nojekyll (GitHub Pages)
