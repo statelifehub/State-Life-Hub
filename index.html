@@ -26,12 +26,12 @@ button:disabled{opacity:.5}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--l);text-align:left;vertical-align:middle}
 th{color:var(--m);font-weight:600;font-size:13px}.sc{overflow-x:auto}.r{text-align:right}
 .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
-.tg{background:#dff3e6;color:var(--ok)}.tr{background:#fde4e2;color:var(--r)}.ty{background:#fbf0c8;color:#7a5f00}
+.tg{background:#dff3e6;color:var(--ok)}.tr{background:#fde4e2;color:var(--r)}.ty{background:#fbf0c8;color:#7a5f00}.tb2{background:#dbeafe;color:#0b4a9c}
 .sdp{background:#ffe9c7;color:#9a5b00}.sip{background:#dbeafe;color:#0b4a9c}.scp{background:#dff3e6;color:var(--ok)}
 .sdp::before,.sip::before,.scp::before{content:"● "}
 tr.cl{cursor:pointer}tr.cl:hover{background:var(--bg)}
 h2{font:700 18px Georgia,serif;margin:0 0 8px;color:var(--b)}h3{margin:16px 0 6px;font-size:15px;color:var(--bd)}
-@media(prefers-color-scheme:dark){h3{color:#9cc4f2}.ty{background:#4a3d0a;color:#f0d36b}.sdp{background:#4a3410;color:#ffc66b}.sip{background:#143a6b;color:#a9cdfa}.scp,.tg{background:#12351f;color:#7fd69a}.tr{background:#471a17;color:#ff9d96}}
+@media(prefers-color-scheme:dark){h3{color:#9cc4f2}.ty{background:#4a3d0a;color:#f0d36b}.tb2{background:#143a6b;color:#a9cdfa}.sdp{background:#4a3410;color:#ffc66b}.sip{background:#143a6b;color:#a9cdfa}.scp,.tg{background:#12351f;color:#7fd69a}.tr{background:#471a17;color:#ff9d96}}
 .ov{position:fixed;inset:0;background:#000a;display:none;z-index:20;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}.ov.on{display:block}#ov2{z-index:30}
 .md{max-width:780px;margin:16px auto;background:var(--c);border-radius:12px;padding:16px;border-top:5px solid var(--g)}.md.wide{max-width:880px}
 .x{float:right;background:none;border:0;font-size:28px;line-height:1;color:var(--m);cursor:pointer;min-width:40px;min-height:40px}
@@ -59,7 +59,6 @@ body{padding-left:240px}
 header{display:flex;align-items:center;gap:12px}#hb{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;padding:0 4px;min-width:44px;min-height:44px}
 #sc{display:none;position:fixed;inset:0;background:#0008;z-index:14}
 @media(max-width:800px){body{padding-left:0}#hb{display:block}#nav{transform:translateX(-100%);transition:transform .2s;width:270px}body.mo #nav{transform:none}body.mo #sc{display:block}header h1{font-size:17px}main{padding:10px}}
-/* responsive tables on phones */
 @media(max-width:640px){
 .rt thead{display:none}.rt,.rt tbody{display:block}
 .rt tr{display:block;border:1px solid var(--l);border-radius:8px;margin-bottom:8px;padding:6px 10px;background:var(--c)}
@@ -67,7 +66,7 @@ header{display:flex;align-items:center;gap:12px}#hb{display:none;background:none
 .rt td::before{content:attr(data-l);color:var(--m);font-weight:600;font-size:12px;text-align:left;flex:none}
 .rt td:empty{display:none}.stat b{font-size:19px}.grid{grid-template-columns:1fr 1fr}.md{padding:12px;margin:6px auto}
 }
-/* receipt (preview + print) */
+/* receipt */
 #rcpt{display:none}
 .rc{font:13px/1.45 system-ui,Segoe UI,Roboto,Arial,sans-serif;color:#16263a;background:#fff;padding:22px 26px;border:1px solid #c9d6e6;border-radius:6px;max-width:794px;margin:auto;width:100%}
 .rc *{color:inherit}
@@ -94,43 +93,71 @@ header{display:flex;align-items:center;gap:12px}#hb{display:none;background:none
 @page{size:A4;margin:12mm}
 @media print{body{padding:0!important;background:#fff!important}body>*:not(#rcpt){display:none!important}#rcpt{display:block!important}.rc{border:0;padding:0;max-width:none}}
 </style></head><body>
-<header><button id="hb" aria-label="Menu" onclick="document.body.classList.toggle('mo')">☰</button><div><h1>State Life Hub – Record Book</h1><small>Secure Today… Prosper Tomorrow · Haji Ahmad Raza</small></div></header>
+<header><button id="hb" aria-label="Menu" onclick="document.body.classList.toggle('mo')">☰</button><div><h1>State Life Hub – Record Book</h1><small>Secure Today… Prosper Tomorrow · Haji Ahmad Raza (Sales Manager)</small></div></header>
 <nav id="nav"></nav><div id="sc" onclick="document.body.classList.remove('mo')"></div><main id="app"></main>
 <div class="ov" id="ov"><div class="md" id="md"></div></div><div class="ov" id="ov2"><div class="md" id="md2"></div></div><div id="rcpt"></div><div id="toast"></div>
 <script src="pdf.js"></script>
 <script>
 const K='slh_v1',LENDER='Haji Ahmad Raza',MODES=['Bank Transfer','Cash','JazzCash','Easypaisa','Cheque','Online'],ST=['Document Pending','In Process','Completed'],SC={'Document Pending':'sdp','In Process':'sip','Completed':'scp'};
+const FREQS=['Annual','Half-yearly'],CATS=['Conventional','Takaful'];
 const FB='https://www.facebook.com/statelifehub',IG='https://www.instagram.com/statelifehub/',WA='https://wa.me/923138888252';
 const PH='Haji Ahmad Raza · WhatsApp: 0313-8888252 · facebook.com/statelifehub · instagram.com/statelifehub';
 const DIS="This document is provided solely for personal record-keeping purposes as a summary of payments recorded by State Life Hub. It is not an official receipt or confirmation issued by State Life Insurance Corporation of Pakistan, nor does it independently establish policy issuance, premium submission, or acceptance of payment by the Corporation. Official policy and payment confirmation remains subject to the Corporation's records and documentation.";
 const ICO={fb:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path fill="#fff" d="M17.9 26v-8.6h2.9l.5-3.4h-3.4v-2.2c0-1 .5-1.8 1.9-1.8h1.6V7.1c-.3 0-1.4-.2-2.7-.2-2.7 0-4.4 1.6-4.4 4.6V14h-3v3.4h3V26z"/></svg>',
 ig:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d6249f"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21.2" cy="10.8" r="1.2" fill="#fff"/></svg>',
 wa:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M8 25l1.4-4.6A8.4 8.4 0 1 1 12.6 23.6z" fill="#fff"/><path d="M12.6 11.6c.3-.6.7-.6 1-.5l.8 1.9c.1.3-.4.9-.7 1.2.6 1.2 1.6 2.2 2.9 2.8.3-.3.8-.9 1.2-.8l1.9.9c.2.4 0 .9-.4 1.3-1.3 1.2-3.3.4-5-1-1.7-1.4-3-3.4-2.4-5.3z" fill="#25D366"/></svg>'};
-let D={policies:[],lastBackup:null,saved:0,changes:0,v:2},FH=null,FS='',tab='dash',F={from:'',to:''},Q='',LF='',cur=null,editId=null,dr=null,dr0='',back=null,MM=null,IP=null,logoB=null,hasPre=false;
 
-/* ---------- storage (same keys as before: localStorage "slh_v1" + IndexedDB "slh") ---------- */
+let D={policies:[],members:[{id:'m-ahmad',name:'Haji Ahmad Raza',role:'Sales Manager',phone:'0313-8888252',convChannel:'',takafulChannel:''}],lastBackup:null,saved:0,changes:0,v:3};
+let FH=null,FS='',tab='dash',F={from:'',to:'',period:'all'},Q='',LF='',MF='',cur=null,editId=null,dr=null,dr0='',back=null,MM=null,IP=null,logoB=null,hasPre=false;
+
+/* ---------- storage ---------- */
 const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('slh',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j()});
 const iput=async(k,v)=>{try{const d=await idb();await new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=r;t.onerror=r;t.onabort=r})}catch(e){}};
 const iget=async k=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}};
 async function fileSave(){if(!FH)return;try{if(await FH.queryPermission({mode:'readwrite'})!=='granted'){FS='perm';return}const w=await FH.createWritable();await w.write(JSON.stringify(D));await w.close();FS='ok'}catch(e){FS='err'}}
 const persist=()=>{D.saved=Date.now();try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}iput('data',JSON.parse(JSON.stringify(D)));fileSave()};
 const save=()=>{D.changes=(D.changes||0)+1;persist()};
-/* Safe, non-destructive upgrade of older data (fills missing fields; Mazhar Sb loan entries are moved to an archive, never deleted) */
-function migrate(d){if(!d||typeof d!=='object'||Array.isArray(d))d={};if(!Array.isArray(d.policies))d.policies=[];
-d.policies=d.policies.filter(p=>p&&typeof p==='object');
-d.policies.forEach(p=>{p.pay=(Array.isArray(p.pay)?p.pay:[]).filter(x=>x&&typeof x==='object');p.comm=p.comm&&typeof p.comm==='object'?p.comm:{amt:'',date:''};
-if(!ST.includes(p.status))p.status='In Process';
-const keep=[],leg=Array.isArray(p.legacyLoans)?p.legacyLoans:[];
-(Array.isArray(p.loans)?p.loans:[]).filter(x=>x&&typeof x==='object').forEach(x=>{if(x.by==='Mazhar Sb')leg.push(x);else{if(x.by&&x.by!==LENDER&&!x.ob)x.ob=x.by;x.by=LENDER;x.rec=+x.rec||0;keep.push(x)}});
-p.loans=keep;if(leg.length)p.legacyLoans=leg});
-if(d.changes==null)d.changes=0;d.v=2;return d}
-async function init(){let a=null;try{const t=localStorage.getItem(K);if(t)a=JSON.parse(t)}catch(e){}
-const b=await iget('data');if(b&&(!a||!a.saved||b.saved>a.saved))a=b;
-if(a&&(a.v||1)<2&&Array.isArray(a.policies)&&a.policies.length){const s=JSON.stringify(a);try{if(!localStorage.getItem(K+'_premig'))localStorage.setItem(K+'_premig',s)}catch(e){}if(!(await iget('premig')))await iput('premig',JSON.parse(s))}
-const up=a&&a.v!==2;D=migrate(a||D);if(up)persist();
-hasPre=!!(await iget('premig'))||!!localStorage.getItem(K+'_premig');
-FH=await iget('fh');if(FH)try{FS=(await FH.queryPermission({mode:'readwrite'}))==='granted'?'ok':'perm'}catch(e){}
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}render()}
+
+function migrate(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))d={};
+  if(!Array.isArray(d.policies))d.policies=[];
+  if(!Array.isArray(d.members)||!d.members.length){
+    d.members=[{id:'m-ahmad',name:'Haji Ahmad Raza',role:'Sales Manager',phone:'0313-8888252',convChannel:'',takafulChannel:''}];
+  }
+  const defM=d.members[0];
+  d.policies=d.policies.filter(p=>p&&typeof p==='object');
+  d.policies.forEach(p=>{
+    p.pay=(Array.isArray(p.pay)?p.pay:[]).filter(x=>x&&typeof x==='object');
+    p.comm=p.comm&&typeof p.comm==='object'?p.comm:{amt:'',date:''};
+    if(!ST.includes(p.status))p.status='In Process';
+    if(!FREQS.includes(p.freq))p.freq='Annual';
+    if(!CATS.includes(p.category))p.category='Conventional';
+    if(!p.memberId)p.memberId=defM.id;
+    const keep=[],leg=Array.isArray(p.legacyLoans)?p.legacyLoans:[];
+    (Array.isArray(p.loans)?p.loans:[]).filter(x=>x&&typeof x==='object').forEach(x=>{
+      if(x.by==='Mazhar Sb')leg.push(x);
+      else{if(x.by&&x.by!==LENDER&&!x.ob)x.ob=x.by;x.by=LENDER;x.rec=+x.rec||0;keep.push(x)}
+    });
+    p.loans=keep;if(leg.length)p.legacyLoans=leg;
+  });
+  if(d.changes==null)d.changes=0;
+  d.v=3;
+  return d;
+}
+
+async function init(){
+  let a=null;try{const t=localStorage.getItem(K);if(t)a=JSON.parse(t)}catch(e){}
+  const b=await iget('data');if(b&&(!a||!a.saved||b.saved>a.saved))a=b;
+  if(a&&(a.v||1)<2&&Array.isArray(a.policies)&&a.policies.length){
+    const s=JSON.stringify(a);try{if(!localStorage.getItem(K+'_premig'))localStorage.setItem(K+'_premig',s)}catch(e){}
+    if(!(await iget('premig')))await iput('premig',JSON.parse(s));
+  }
+  const up=!a||a.v!==3;D=migrate(a||D);if(up)persist();
+  hasPre=!!(await iget('premig'))||!!localStorage.getItem(K+'_premig');
+  FH=await iget('fh');if(FH)try{FS=(await FH.queryPermission({mode:'readwrite'}))==='granted'?'ok':'perm'}catch(e){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  render();
+}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),A=s=>E(JSON.stringify(String(s)));
@@ -140,222 +167,288 @@ const lo=x=>Math.max(0,(+x.amt||0)-(+x.rec||0)),loanT=p=>sum(p.loans),loanR=p=>(
 const inR=d=>(!F.from||d>=F.from)&&(!F.to||d<=F.to);
 const fd=d=>{if(!d)return'';const x=new Date(String(d).slice(0,10)+'T00:00');return isNaN(x)?String(d):x.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
 const cl=o=>JSON.parse(JSON.stringify(o)),get=id=>D.policies.find(p=>p.id===id),stb=s=>`<span class="tag ${SC[s]||'sip'}">${E(s||'In Process')}</span>`;
+const ctb=c=>`<span class="tag ${c==='Takaful'?'tg':'tb2'}">${E(c||'Conventional')}</span>`;
+const getM=id=>D.members.find(m=>m.id===id)||D.members[0]||{name:LENDER,role:'',convChannel:'',takafulChannel:''};
+const byM=()=>MF?D.policies.filter(p=>p.memberId===MF):D.policies;
 function nextId(){const y=String(new Date().getFullYear()).slice(2),p='STI-'+y+'-';const n=D.policies.filter(x=>String(x.id).startsWith(p)).map(x=>+String(x.id).slice(p.length)||0);return p+String((n.length?Math.max(...n):0)+1).padStart(3,'0')}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
 const tb=(cols,rows)=>`<div class="sc"><table class="rt"><thead><tr>${cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.go?` class="cl" onclick="${r.go}"`:''}>${r.c.map((x,i)=>`<td class="${cols[i][1]||''}" data-l="${E(cols[i][0])}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const social=(sz)=>`<a href="${FB}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ICO.fb}</a><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp 0313-8888252" title="WhatsApp 0313-8888252">${ICO.wa}</a>`;
+const social=()=>`<a href="${FB}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ICO.fb}</a><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a><a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp 0313-8888252" title="WhatsApp 0313-8888252">${ICO.wa}</a>`;
+function memberChips(onClickFn){
+  return `<div class="chips"><button class="chip ${!MF?'on':''}" onclick="MF='';${onClickFn}()">All Team (${D.policies.length})</button>`+
+    D.members.map(m=>{const cnt=D.policies.filter(p=>p.memberId===m.id).length;return `<button class="chip ${MF===m.id?'on':''}" onclick="MF=${A(m.id)};${onClickFn}()">${E(m.name)} (${cnt})</button>`}).join('')+`</div>`;
+}
 
 /* ---------- navigation ---------- */
-const TABS=[['dash','📊','Dashboard'],['month','🗓','Business by Month'],['loans','🤝','Loans (Haji Ahmad Raza)'],['stats','📈','Stats'],['list','📋','Policies'],['add','➕','New Policy'],['comm','💰','Commission'],['bak','💾','Backup']];
+const TABS=[['dash','📊','Dashboard'],['members','👥','Members'],['month','🗓','Business by Month'],['loans','🤝','Loans (Haji Ahmad Raza)'],['stats','📈','Stats'],['list','📋','Policies'],['add','➕','New Policy'],['comm','💰','Commission'],['bak','💾','Backup']];
 function nav(){$('#nav').innerHTML=`<div class="br"><img src="logo.png" alt="State Life Hub – Secure Today… Prosper Tomorrow"></div>`+TABS.map(([k,i,v])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${v}</button>`).join('')+
 `<div class="soc"><div class="sh">Follow Us on Social Media</div><div class="si">${social()}</div></div><div class="ct">Haji Ahmad Raza<br>WhatsApp 0313-8888252</div>`}
 const dirty=()=>!!dr&&JSON.stringify(dr)!==dr0;
 function go(t){if(tab==='add'&&dr&&(t!=='add'||editId)){if(dirty()&&!confirm('You have unsaved changes. Leave without saving?'))return;dr=null;if(t!=='add')editId=null}
 document.body.classList.remove('mo');if(t==='add'&&(tab!=='add'||editId)){editId=null;dr=null;back={tab:tab==='add'?'list':tab}}tab=t;render()}
-function render(){nav();({dash,month,loans,stats,list:plist,add,comm,bak})[tab]();banner();window.scrollTo(0,0)}
-function refresh(){const y=window.scrollY;nav();({dash,month,loans,stats,list:plist,add,comm,bak})[tab]();banner();window.scrollTo(0,y)}
+function render(){nav();({dash,members,month,loans,stats,list:plist,add,comm,bak})[tab]();banner();window.scrollTo(0,0)}
+function refresh(){const y=window.scrollY;nav();({dash,members,month,loans,stats,list:plist,add,comm,bak})[tab]();banner();window.scrollTo(0,y)}
 function banner(){const o=D.lastBackup?(Date.now()-new Date(D.lastBackup))/864e5:99;if(D.policies.length&&(o>=7||D.changes>=10)&&tab!=='bak'&&tab!=='add')$('#app').insertAdjacentHTML('afterbegin',`<div class="card" style="border-color:var(--r)"><b>Back up your data.</b> ${D.changes} change(s) since last backup (${D.lastBackup?fd(D.lastBackup):'never'}). <button class="p" onclick="go('bak')">Backup now</button></div>`)}
 
 /* ---------- dashboard ---------- */
-function dash(){const P=D.policies,pn=P.filter(p=>pend(p)>0),LP=P.filter(p=>loanO(p)>0||(p.loans||[]).length),rp=P.flatMap(p=>p.pay.map(x=>({p,...x}))).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10),cnt=s=>P.filter(p=>p.status===s).length;
-$('#app').innerHTML=`<div class="card"><input id="qs" placeholder="🔍 Quick search – name, policy no., record no. or cell, then press Enter" onkeydown="if(event.key==='Enter'){Q=this.value;LF='';go('list')}"></div>
-<div class="grid"><div class="stat lk" onclick="LF='';Q='';go('list')"><b>${P.length}</b><span>Total policies</span><i>View all ›</i></div>
-<div class="stat grn"><b>${N(P.reduce((t,p)=>t+paid(p),0))}</b><span>Premium Received (from policyholders)</span></div>
-<div class="stat"><b>${N(P.reduce((t,p)=>t+(+p.prem||0),0))}</b><span>Total 1st year premium</span></div>
-<div class="stat red"><b>${N(P.reduce((t,p)=>t+pend(p),0))}</b><span>Premium pending from ${pn.length} holder${pn.length===1?'':'s'}</span></div>
-<div class="stat gold lk" onclick="go('loans')"><b>${N(P.reduce((t,p)=>t+loanO(p),0))}</b><span>Loans Provided by Haji Ahmad Raza (recoverable)</span><i>${LP.length} policyholder${LP.length===1?'':'s'} · Open &amp; manage ›</i></div>
-<div class="stat lk" onclick="go('month')"><b>🗓 Business by Month</b><span>Policies registered in a chosen month</span><i>Open ›</i></div></div>
-<div class="card" style="margin-top:14px"><h2>Policy status</h2><div class="chips">${ST.map(s=>`<button class="chip" onclick="LF=${A(s)};Q='';go('list')">${stb(s)} &nbsp;${cnt(s)}</button>`).join('')}</div></div>
-<div class="card"><h2>Premium pending – tap a holder to open &amp; update</h2>${pn.length?tb([['No.'],['Name'],['Policy'],['Status'],['Pending','r']],pn.map(p=>({go:`openP(${A(p.id)})`,c:[E(p.id),E(p.name),E(p.no),stb(p.status),`<b style="color:var(--r)">${N(pend(p))}</b>`]}))):'<div class="empty">No pending amounts.</div>'}</div>
-<div class="card"><h2>Latest payments received</h2>${rp.length?tb([['Date'],['No.'],['Name'],['Method'],['Amount','r']],rp.map(x=>({go:`openP(${A(x.p.id)})`,c:[fd(x.date),E(x.p.id),E(x.p.name),E(x.mode),N(x.amt)]}))):'<div class="empty">No payments yet.</div>'}<p style="color:var(--m);margin:8px 0 0">For a specific period, open <b>Stats</b>; for policies registered in a month, open <b>Business by Month</b>.</p></div>`}
+function dash(){
+  const P=byM(),pn=P.filter(p=>pend(p)>0),LP=P.filter(p=>loanO(p)>0||(p.loans||[]).length);
+  const rp=P.flatMap(p=>p.pay.map(x=>({p,...x}))).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
+  const cnt=s=>P.filter(p=>p.status===s).length;
+  const activeM=MF?getM(MF):null;
+  $('#app').innerHTML=`<div class="card"><input id="qs" placeholder="🔍 Quick search – name, policy no., record no. or cell, then press Enter" onkeydown="if(event.key==='Enter'){Q=this.value;LF='';go('list')}">
+  <div style="margin-top:8px"><small style="color:var(--m);font-weight:600">View Dashboard For:</small>${memberChips('dash')}</div>
+  ${activeM?`<div class="note">Viewing <b>${E(activeM.name)}</b> (${E(activeM.role||'SR')}) · Conv Channel: <b>${E(activeM.convChannel||'—')}</b> · Takaful Channel: <b>${E(activeM.takafulChannel||'—')}</b></div>`:''}</div>
+  <div class="grid"><div class="stat lk" onclick="LF='';Q='';go('list')"><b>${P.length}</b><span>Total policies</span><i>View all ›</i></div>
+  <div class="stat grn"><b>${N(P.reduce((t,p)=>t+paid(p),0))}</b><span>Premium Received</span></div>
+  <div class="stat"><b>${N(P.reduce((t,p)=>t+(+p.prem||0),0))}</b><span>Total 1st year premium</span></div>
+  <div class="stat red"><b>${N(P.reduce((t,p)=>t+pend(p),0))}</b><span>Pending from ${pn.length} holder${pn.length===1?'':'s'}</span></div>
+  <div class="stat gold lk" onclick="go('loans')"><b>${N(P.reduce((t,p)=>t+loanO(p),0))}</b><span>Loans Provided by Haji Ahmad Raza</span><i>${LP.length} holder${LP.length===1?'':'s'} · Manage ›</i></div>
+  <div class="stat lk" onclick="go('month')"><b>🗓 Business by Month</b><span>Policies by registration month</span><i>Open ›</i></div></div>
+  <div class="card" style="margin-top:14px"><h2>Policy status</h2><div class="chips">${ST.map(s=>`<button class="chip" onclick="LF=${A(s)};Q='';go('list')">${stb(s)} &nbsp;${cnt(s)}</button>`).join('')}</div></div>
+  <div class="card"><h2>Premium pending – tap a holder to open &amp; update</h2>${pn.length?tb([['No.'],['Member'],['Name'],['Policy'],['Type'],['Pending','r']],pn.map(p=>({go:`openP(${A(p.id)})`,c:[E(p.id),E(getM(p.memberId).name),E(p.name),E(p.no||'—'),ctb(p.category),`<b style="color:var(--r)">${N(pend(p))}</b>`]}))):'<div class="empty">No pending amounts.</div>'}</div>
+  <div class="card"><h2>Latest payments received</h2>${rp.length?tb([['Date'],['No.'],['Member'],['Name'],['Method'],['Amount','r']],rp.map(x=>({go:`openP(${A(x.p.id)})`,c:[fd(x.date),E(x.p.id),E(getM(x.p.memberId).name),E(x.p.name),E(x.mode),N(x.amt)]}))):'<div class="empty">No payments yet.</div>'}</div>`;
+}
+
+/* ---------- members (SRs & agency channels) ---------- */
+function members(){
+  $('#app').innerHTML=`<div class="card"><h2>Sales Team &amp; Agency Channels</h2><p style="margin:0 0 8px;color:var(--m)">Add Sales Representatives (SRs) with their Conventional and Takaful agency channels. Click any member to inspect their dashboard.</p>
+  <button class="p" onclick="memberDlg('')">+ Add New Member (SR)</button></div>
+  <div class="card">${tb([['Name'],['Role'],['Phone'],['Conv. Channel'],['Takaful Channel'],['Policies','r'],['Premium','r'],['']],D.members.map(m=>{
+    const ps=D.policies.filter(p=>p.memberId===m.id);
+    return {c:[`<b>${E(m.name)}</b>`,E(m.role||'SR'),E(m.phone||'—'),E(m.convChannel||'—'),E(m.takafulChannel||'—'),ps.length,N(ps.reduce((t,p)=>t+(+p.prem||0),0)),
+      `<button class="g" style="margin:0 4px 0 0;padding:6px 10px;min-height:34px" onclick="MF=${A(m.id)};go('dash')">Dashboard</button><button class="p" style="margin:0 4px 0 0;padding:6px 10px;min-height:34px" onclick="memberDlg(${A(m.id)})">Edit</button>${m.id!=='m-ahmad'?`<button class="d" style="margin:0;padding:6px 10px;min-height:34px" onclick="memberDel(${A(m.id)})">✕</button>`:''}`]};
+  }))}</div>`;
+}
+function memberDlg(id){
+  const m=id?D.members.find(x=>x.id===id):{id:'',name:'',role:'Sales Representative',phone:'',convChannel:'',takafulChannel:''};
+  $('#md2').className='md';
+  $('#md2').innerHTML=`<button class="x" onclick="closeD()">×</button><h2>${id?'Edit Member':'Add New Member (SR)'}</h2><div id="err" class="err" style="display:none"></div>
+  <div class="row"><div><label>Full name *</label><input id="mn" value="${E(m.name)}"></div><div><label>Role</label><input id="mr" value="${E(m.role||'Sales Representative')}"></div>
+  <div><label>Phone / WhatsApp</label><input id="mp" value="${E(m.phone||'')}"></div><div><label>Conventional Agency Channel</label><input id="mc" value="${E(m.convChannel||'')}" placeholder="e.g. Area-12 / Code 405"></div>
+  <div><label>Takaful Agency Channel</label><input id="mt" value="${E(m.takafulChannel||'')}" placeholder="e.g. TK-88 / Code 19"></div></div>
+  <div class="bar"><button class="p" onclick="memberSave(${A(id)})">Save Member</button><button class="g" onclick="closeD()">Cancel</button></div>`;
+  $('#ov2').classList.add('on');
+}
+function memberSave(id){
+  const name=($('#mn').value||'').trim(),e=msg=>{const b=$('#err');b.textContent=msg;b.style.display='block'};
+  if(!name)return e('Please enter the member name.');
+  const rec={id:id||('m-'+Date.now()),name,role:($('#mr').value||'SR').trim(),phone:($('#mp').value||'').trim(),convChannel:($('#mc').value||'').trim(),takafulChannel:($('#mt').value||'').trim()};
+  if(id){const i=D.members.findIndex(x=>x.id===id);if(i>=0)D.members[i]=rec}else D.members.push(rec);
+  save();closeD();refresh();toast('Member saved');
+}
+function memberDel(id){
+  if(id==='m-ahmad')return;
+  const m=D.members.find(x=>x.id===id);if(!m)return;
+  if(!confirm(`Remove ${m.name}? Their policies will be reassigned to Haji Ahmad Raza.`))return;
+  D.policies.forEach(p=>{if(p.memberId===id)p.memberId='m-ahmad'});
+  D.members=D.members.filter(x=>x.id!==id);
+  if(MF===id)MF='';
+  save();refresh();toast('Member removed');
+}
 
 /* ---------- business by month ---------- */
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function month(){const now=new Date();if(!MM)MM={y:now.getFullYear(),m:now.getMonth()+1};
-const key=MM.y+'-'+String(MM.m).padStart(2,'0'),L=D.policies.filter(p=>pdOf(p).slice(0,7)===key).sort((a,b)=>pdOf(a).localeCompare(pdOf(b))),nd=D.policies.filter(p=>!pdOf(p)).length;
-const ys=new Set([now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1,MM.y]);D.policies.forEach(p=>{const y=+pdOf(p).slice(0,4);if(y)ys.add(y)});
-const sl=L.reduce((t,p)=>t+loanO(p),0),anyL=L.some(p=>(p.loans||[]).length);
-$('#app').innerHTML=`<div class="card"><h2>Business by Month</h2><p style="margin:0 0 6px;color:var(--m)">Shows policies by their <b>policy / registration date</b> (not the date of installments).</p>
-<div class="row"><div><label>Month</label><select id="mm" onchange="mset()">${MN.map((n,i)=>`<option value="${i+1}" ${MM.m===i+1?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Year</label><select id="my" onchange="mset()">${[...ys].sort((a,b)=>b-a).map(y=>`<option ${MM.y===y?'selected':''}>${y}</option>`).join('')}</select></div></div>
-<button class="g" onclick="mstep(-1)">‹ Previous month</button><button class="g" onclick="mstep(1)">Next month ›</button><button class="s" onclick="MM=null;month()">This month</button></div>
-<div class="grid"><div class="stat"><b>${L.length}</b><span>Total policies – ${MN[MM.m-1]} ${MM.y}</span></div><div class="stat"><b>${N(L.reduce((t,p)=>t+(+p.prem||0),0))}</b><span>Total 1st year premiums</span></div>
-<div class="stat grn"><b>${N(L.reduce((t,p)=>t+paid(p),0))}</b><span>Premium Received</span></div><div class="stat red"><b>${N(L.reduce((t,p)=>t+pend(p),0))}</b><span>Pending amount</span></div>
-${anyL?`<div class="stat gold"><b>${N(sl)}</b><span>Recoverable loans (outstanding)</span></div>`:''}</div>
-<div class="card" style="margin-top:14px"><h2>Policyholders – tap to open</h2>${L.length?tb([['Date'],['No.'],['Holder'],['Policy No.'],['Status'],['Premium','r'],['Received','r'],['Pending','r']].concat(anyL?[['Loan o/s','r']]:[]),L.map(p=>({go:`openP(${A(p.id)})`,c:[fd(pdOf(p)),E(p.id),E(p.name),E(p.no),stb(p.status),N(p.prem),N(paid(p)),pend(p)?`<b style="color:var(--r)">${N(pend(p))}</b>`:'<span class="tag tg">Cleared</span>'].concat(anyL?[(p.loans||[]).length?N(loanO(p)):'']:[])}))):'<div class="empty">No policies were registered in this month.</div>'}
-${nd?`<p style="color:var(--m);margin:8px 0 0">${nd} record(s) have no policy date and are not included in any month.</p>`:''}</div>`}
+function month(){
+  const now=new Date();if(!MM)MM={y:now.getFullYear(),m:now.getMonth()+1};
+  const key=MM.y+'-'+String(MM.m).padStart(2,'0'),L=byM().filter(p=>pdOf(p).slice(0,7)===key).sort((a,b)=>pdOf(a).localeCompare(pdOf(b))),nd=byM().filter(p=>!pdOf(p)).length;
+  const ys=new Set([now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1,MM.y]);D.policies.forEach(p=>{const y=+pdOf(p).slice(0,4);if(y)ys.add(y)});
+  const sl=L.reduce((t,p)=>t+loanO(p),0),anyL=L.some(p=>(p.loans||[]).length);
+  $('#app').innerHTML=`<div class="card"><h2>Business by Month</h2>${memberChips('month')}
+  <div class="row"><div><label>Month</label><select id="mm" onchange="mset()">${MN.map((n,i)=>`<option value="${i+1}" ${MM.m===i+1?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Year</label><select id="my" onchange="mset()">${[...ys].sort((a,b)=>b-a).map(y=>`<option ${MM.y===y?'selected':''}>${y}</option>`).join('')}</select></div></div>
+  <button class="g" onclick="mstep(-1)">‹ Previous month</button><button class="g" onclick="mstep(1)">Next month ›</button><button class="s" onclick="MM=null;month()">This month</button></div>
+  <div class="grid"><div class="stat"><b>${L.length}</b><span>Total policies – ${MN[MM.m-1]} ${MM.y}</span></div><div class="stat"><b>${N(L.reduce((t,p)=>t+(+p.prem||0),0))}</b><span>Total 1st year premiums</span></div>
+  <div class="stat grn"><b>${N(L.reduce((t,p)=>t+paid(p),0))}</b><span>Premium Received</span></div><div class="stat red"><b>${N(L.reduce((t,p)=>t+pend(p),0))}</b><span>Pending amount</span></div>
+  ${anyL?`<div class="stat gold"><b>${N(sl)}</b><span>Recoverable loans</span></div>`:''}</div>
+  <div class="card" style="margin-top:14px"><h2>Policyholders – tap to open</h2>${L.length?tb([['Date'],['No.'],['Member'],['Holder'],['Type'],['Freq'],['Policy No.'],['Status'],['Premium','r'],['Pending','r']].concat(anyL?[['Loan o/s','r']]:[]),L.map(p=>({go:`openP(${A(p.id)})`,c:[fd(pdOf(p)),E(p.id),E(getM(p.memberId).name),E(p.name),ctb(p.category),E(p.freq),E(p.no||'—'),stb(p.status),N(p.prem),pend(p)?`<b style="color:var(--r)">${N(pend(p))}</b>`:'<span class="tag tg">Cleared</span>'].concat(anyL?[(p.loans||[]).length?N(loanO(p)):'']:[])}))):'<div class="empty">No policies were registered in this month.</div>'}
+  ${nd?`<p style="color:var(--m);margin:8px 0 0">${nd} record(s) have no policy date.</p>`:''}</div>`;
+}
 function mset(){MM={y:+$('#my').value,m:+$('#mm').value};month()}
 function mstep(d){let m=MM.m+d,y=MM.y;if(m<1){m=12;y--}if(m>12){m=1;y++}MM={y,m};month()}
 
-/* ---------- loans provided by Haji Ahmad Raza ---------- */
-function loans(){const R=D.policies.flatMap(p=>(p.loans||[]).map((x,i)=>({p,x,i}))).sort((a,b)=>String(a.x.date).localeCompare(String(b.x.date))),T=R.reduce((t,r)=>t+(+r.x.amt||0),0),Rc=R.reduce((t,r)=>t+(+r.x.rec||0),0),O=R.reduce((t,r)=>t+lo(r.x),0);
-$('#app').innerHTML=`<div class="card"><h2>Loans Provided by Haji Ahmad Raza (Recoverable)</h2><p style="margin:0 0 8px;color:var(--m)">Kept separate from premium received. Edit or delete any loan right here.</p>
-<div class="grid"><div class="stat gold"><b>${N(O)}</b><span>Total outstanding (recoverable)</span></div><div class="stat"><b>${N(T)}</b><span>Total loans given</span></div><div class="stat grn"><b>${N(Rc)}</b><span>Recovered so far</span></div><div class="stat"><b>${new Set(R.map(r=>r.p.id)).size}</b><span>Policyholders with loans</span></div></div>
-<button class="p" onclick="loanDlg('',-1)">+ Add loan</button></div>
-<div class="card">${R.length?tb([['Name'],['Policy No.'],['Loan date'],['Loan','r'],['Recovered','r'],['Outstanding','r'],['']],R.map(r=>({c:[`<a href="#" onclick="openP(${A(r.p.id)});return false" style="color:var(--b);font-weight:600">${E(r.p.name)}</a><br><small style="color:var(--m)">${E(r.p.id)}</small>`,E(r.p.no),fd(r.x.date),N(r.x.amt),N(r.x.rec),`<b style="color:#8a6d00">${N(lo(r.x))}</b>`,`<button class="p" style="margin:0 4px 0 0;padding:6px 12px;min-height:36px" onclick="loanDlg(${A(r.p.id)},${r.i})">Edit</button><button class="d" style="margin:0;padding:6px 12px;min-height:36px" onclick="loanDel(${A(r.p.id)},${r.i})">Delete</button>`]}))):'<div class="empty">No loans recorded.</div>'}</div>`}
+/* ---------- loans ---------- */
+function loans(){
+  const R=byM().flatMap(p=>(p.loans||[]).map((x,i)=>({p,x,i}))).sort((a,b)=>String(a.x.date).localeCompare(String(b.x.date))),T=R.reduce((t,r)=>t+(+r.x.amt||0),0),Rc=R.reduce((t,r)=>t+(+r.x.rec||0),0),O=R.reduce((t,r)=>t+lo(r.x),0);
+  $('#app').innerHTML=`<div class="card"><h2>Loans Provided by Haji Ahmad Raza (Recoverable)</h2>${memberChips('loans')}
+  <div class="grid"><div class="stat gold"><b>${N(O)}</b><span>Total outstanding</span></div><div class="stat"><b>${N(T)}</b><span>Total loans given</span></div><div class="stat grn"><b>${N(Rc)}</b><span>Recovered so far</span></div><div class="stat"><b>${new Set(R.map(r=>r.p.id)).size}</b><span>Policyholders with loans</span></div></div>
+  <button class="p" onclick="loanDlg('',-1)">+ Add loan</button></div>
+  <div class="card">${R.length?tb([['Name'],['Policy No.'],['Loan date'],['Loan','r'],['Recovered','r'],['Outstanding','r'],['']],R.map(r=>({c:[`<a href="#" onclick="openP(${A(r.p.id)});return false" style="color:var(--b);font-weight:600">${E(r.p.name)}</a><br><small style="color:var(--m)">${E(r.p.id)}</small>`,E(r.p.no||'—'),fd(r.x.date),N(r.x.amt),N(r.x.rec),`<b style="color:#8a6d00">${N(lo(r.x))}</b>`,`<button class="p" style="margin:0 4px 0 0;padding:6px 12px;min-height:36px" onclick="loanDlg(${A(r.p.id)},${r.i})">Edit</button><button class="d" style="margin:0;padding:6px 12px;min-height:36px" onclick="loanDel(${A(r.p.id)},${r.i})">Delete</button>`]}))):'<div class="empty">No loans recorded.</div>'}</div>`;
+}
 function loanDlg(pid,i){$('#md2').className='md';const p=pid?get(pid):null,x=p&&i>=0?p.loans[i]:{date:today(),amt:'',rec:0},sel=!p;
 $('#md2').innerHTML=`<button class="x" onclick="closeD()">×</button><h2>${i>=0&&p?'Edit loan':'Add loan'} – Provided by Haji Ahmad Raza</h2><div id="err" class="err" style="display:none"></div>
-${sel?`<label>Policyholder</label><select id="lp"><option value="">Select policyholder…</option>${D.policies.map(q=>`<option value="${E(q.id)}">${E(q.name)} · ${E(q.no)} (${E(q.id)})</option>`).join('')}</select>`:`<div class="note"><b>${E(p.name)}</b> · Policy ${E(p.no)} · ${E(p.id)}</div>`}
+${sel?`<label>Policyholder</label><select id="lp"><option value="">Select policyholder…</option>${D.policies.map(q=>`<option value="${E(q.id)}">${E(q.name)} · ${E(q.no||'No Policy #')} (${E(q.id)})</option>`).join('')}</select>`:`<div class="note"><b>${E(p.name)}</b> · Policy ${E(p.no||'—')} · ${E(p.id)}</div>`}
 <div class="row"><div><label>Loan date</label><input type="date" id="ld" value="${E(x.date||today())}"></div><div><label>Loan amount (Rs)</label><input type="number" inputmode="numeric" id="la" value="${E(x.amt)}"></div><div><label>Recovered so far (Rs)</label><input type="number" inputmode="numeric" id="lr" value="${E(x.rec||0)}"></div></div>
 <div class="bar"><button class="p" onclick="loanSave(${A(pid)},${i})">Save Changes</button><button class="g" onclick="closeD()">Cancel</button></div>`;$('#ov2').classList.add('on')}
 function loanSave(pid,i){const p=pid?get(pid):get($('#lp').value),a=+$('#la').value,r=+$('#lr').value||0,e=m=>{const b=$('#err');b.textContent=m;b.style.display='block'};
 if(!p)return e('Please select the policyholder.');if(!(a>0))return e('Enter the loan amount.');if(r<0||r>a)return e('Recovered amount must be between 0 and the loan amount.');
 const o={date:$('#ld').value||today(),amt:a,by:LENDER,rec:r};if(i>=0)p.loans[i]=Object.assign({},p.loans[i],o);else p.loans.push(o);save();closeD();refresh();if(cur)openP(cur);toast('Loan saved')}
-function loanDel(pid,i){const p=get(pid),x=p&&p.loans[i];if(!x)return;if(confirm(`Delete this loan of ${N(x.amt)} given to ${p.name} (policy ${p.no})?\n\nThis cannot be undone.`)){p.loans.splice(i,1);save();refresh();if(cur)openP(cur);toast('Loan deleted')}}
+function loanDel(pid,i){const p=get(pid),x=p&&p.loans[i];if(!x)return;if(confirm(`Delete this loan of ${N(x.amt)} given to ${p.name}?`)){p.loans.splice(i,1);save();refresh();if(cur)openP(cur);toast('Loan deleted')}}
 
 /* ---------- stats / reports ---------- */
 const rl=()=>F.from||F.to?(F.from?fd(F.from):'Start')+' to '+(F.to?fd(F.to):'Today'):'All dates';
-function pre(k){const d=new Date();F=k==='m'?{from:today().slice(0,8)+'01',to:today()}:k==='lm'?{from:iso(new Date(d.getFullYear(),d.getMonth()-1,1)),to:iso(new Date(d.getFullYear(),d.getMonth(),0))}:k==='y'?{from:d.getFullYear()+'-01-01',to:today()}:{from:'',to:''};stats()}
-function rep(){const P=D.policies,all=!F.from&&!F.to,o=(a,b)=>String(a.date).localeCompare(String(b.date));
+function pre(k){
+  const d=new Date();F.period=k;
+  if(k==='m')F={...F,from:today().slice(0,8)+'01',to:today()};
+  else if(k==='lm')F={...F,from:iso(new Date(d.getFullYear(),d.getMonth()-1,1)),to:iso(new Date(d.getFullYear(),d.getMonth(),0))};
+  else if(k==='q'){const qm=Math.floor(d.getMonth()/3)*3;F={...F,from:iso(new Date(d.getFullYear(),qm,1)),to:today()}}
+  else if(k==='h'){const hm=d.getMonth()<6?0:6;F={...F,from:iso(new Date(d.getFullYear(),hm,1)),to:today()}}
+  else if(k==='y')F={...F,from:d.getFullYear()+'-01-01',to:today()};
+  else F={...F,from:'',to:''};
+  stats();
+}
+function rep(){const P=byM(),all=!F.from&&!F.to,o=(a,b)=>String(a.date).localeCompare(String(b.date));
 return{pol:P.filter(p=>all||(pdOf(p)&&inR(pdOf(p)))).sort((a,b)=>pdOf(a).localeCompare(pdOf(b))),pay:P.flatMap(p=>p.pay.filter(x=>inR(x.date)).map(x=>({p,...x}))).sort(o),ln:P.flatMap(p=>(p.loans||[]).filter(x=>inR(x.date)).map(x=>({p,...x}))).sort(o),cm:P.filter(p=>+p.comm.amt>0&&(all||(p.comm.date&&inR(p.comm.date))))}}
 function sm(R){return{n:R.pol.length,prem:R.pol.reduce((t,p)=>t+(+p.prem||0),0),sub:sum(R.pay),ln:sum(R.ln),pe:R.pol.reduce((t,p)=>t+pend(p),0),cm:R.cm.reduce((t,p)=>t+(+p.comm.amt),0)}}
-function stats(){const R=rep(),S=sm(R);
-$('#app').innerHTML=`<div class="card"><h2>Stats for any period</h2><div class="row"><div><label>From date</label><input type="date" id="f1" value="${F.from}"></div><div><label>To date</label><input type="date" id="f2" value="${F.to}"></div></div>
-<button class="p" onclick="F={from:$('#f1').value,to:$('#f2').value};stats()">Show</button><button class="s" onclick="pre('m')">This month</button><button class="s" onclick="pre('lm')">Last month</button><button class="s" onclick="pre('y')">This year</button><button class="s" onclick="pre('a')">All dates</button>
-<p style="margin:8px 0 0;color:var(--m)">Showing: <b>${rl()}</b></p></div>
-<div class="grid"><div class="stat"><b>${S.n}</b><span>Policies registered</span></div><div class="stat"><b>${N(S.prem)}</b><span>Premium of these policies</span></div><div class="stat grn"><b>${N(S.sub)}</b><span>Premium Received in period</span></div>
-<div class="stat gold"><b>${N(S.ln)}</b><span>Loans provided by Haji Ahmad Raza in period</span></div><div class="stat red"><b>${N(S.pe)}</b><span>Pending on these policies</span></div><div class="stat"><b>${N(S.cm)}</b><span>Commission</span></div></div>
-<div class="card" style="margin-top:14px"><button class="p" style="margin:0 6px 8px 0" onclick="repPrint()">🖨 Print / Save PDF</button><button class="s" onclick="repWa()">Share via WhatsApp</button><button class="s" onclick="repCsv()">Download CSV</button>
-<h2>Policies registered</h2>${R.pol.length?tb([['Date'],['No.'],['Holder'],['Policy No.'],['Status'],['Premium','r'],['Pending','r']],R.pol.map(p=>({go:`openP(${A(p.id)})`,c:[fd(pdOf(p)),E(p.id),E(p.name),E(p.no),stb(p.status),N(p.prem),N(pend(p))]}))):'<div class="empty">No policies in this period.</div>'}
-<h3>Premium received (payments)</h3>${R.pay.length?tb([['Date'],['Holder'],['Policy No.'],['Method'],['Amount','r']],R.pay.map(x=>({c:[fd(x.date),E(x.p.name),E(x.p.no),E(x.mode),N(x.amt)]}))):'<div class="empty">None</div>'}
-<h3>Loans provided by Haji Ahmad Raza (separate from premium)</h3>${R.ln.length?tb([['Date'],['Holder'],['Loan','r'],['Recovered','r']],R.ln.map(x=>({c:[fd(x.date),E(x.p.name),N(x.amt),N(x.rec)]}))):'<div class="empty">None</div>'}</div>`}
+function stats(){
+  const R=rep(),S=sm(R);
+  $('#app').innerHTML=`<div class="card"><h2>Stats &amp; Cumulative Reports</h2>${memberChips('stats')}
+  <div class="row"><div><label>From date</label><input type="date" id="f1" value="${F.from}"></div><div><label>To date</label><input type="date" id="f2" value="${F.to}"></div></div>
+  <button class="p" onclick="F={...F,from:$('#f1').value,to:$('#f2').value};stats()">Show</button>
+  <button class="s" onclick="pre('m')">This month</button><button class="s" onclick="pre('q')">Quarterly</button><button class="s" onclick="pre('h')">Half-yearly</button><button class="s" onclick="pre('y')">Annual / Year</button><button class="s" onclick="pre('a')">All dates</button>
+  <p style="margin:8px 0 0;color:var(--m)">Showing: <b>${rl()}</b> · View: <b>${MF?E(getM(MF).name):'All Team'}</b></p></div>
+  <div class="grid"><div class="stat"><b>${S.n}</b><span>Policies registered</span></div><div class="stat"><b>${N(S.prem)}</b><span>Premium of these policies</span></div><div class="stat grn"><b>${N(S.sub)}</b><span>Premium Received in period</span></div>
+  <div class="stat gold"><b>${N(S.ln)}</b><span>Loans provided by Haji Ahmad Raza</span></div><div class="stat red"><b>${N(S.pe)}</b><span>Pending on these policies</span></div><div class="stat"><b>${N(S.cm)}</b><span>Commission</span></div></div>
+  <div class="card" style="margin-top:14px"><button class="p" style="margin:0 6px 8px 0" onclick="repPrint()">🖨 Print / Save PDF</button><button class="s" onclick="repWa()">Share via WhatsApp</button><button class="s" onclick="repCsv()">Download CSV</button>
+  <h2>Policies registered</h2>${R.pol.length?tb([['Date'],['No.'],['Member'],['Holder'],['Type'],['Freq'],['Policy No.'],['Status'],['Premium','r'],['Pending','r']],R.pol.map(p=>({go:`openP(${A(p.id)})`,c:[fd(pdOf(p)),E(p.id),E(getM(p.memberId).name),E(p.name),ctb(p.category),E(p.freq),E(p.no||'—'),stb(p.status),N(p.prem),N(pend(p))]}))):'<div class="empty">No policies in this period.</div>'}</div>`;
+}
 function printHtml(h){$('#rcpt').innerHTML=h;setTimeout(()=>window.print(),150)}
 function repPrint(){const R=rep(),S=sm(R),t=(h,r)=>`<h3>${h}</h3><table>${r}</table>`;
 printHtml(`<div class="rc">${rcHead('STATE LIFE HUB – REPORT',rl(),'')}<div class="gl"></div>
-<div class="ib"><div><small>Policies registered</small><b>${S.n}</b></div><div><small>Premium of these policies</small><b>${N(S.prem)}</b></div><div><small>Premium received</small><b>${N(S.sub)}</b></div><div><small>Pending</small><b>${N(S.pe)}</b></div><div><small>Loans (Haji Ahmad Raza)</small><b>${N(S.ln)}</b></div><div><small>Commission</small><b>${N(S.cm)}</b></div></div>
-${t('Policies',`<tr><th>Date</th><th>No.</th><th>Holder</th><th>Policy No.</th><th class="r">Premium</th></tr>`+R.pol.map(p=>`<tr><td>${fd(pdOf(p))}</td><td>${E(p.id)}</td><td>${E(p.name)}</td><td>${E(p.no)}</td><td class="r">${N(p.prem)}</td></tr>`).join(''))}
-${t('Premium received',`<tr><th>Date</th><th>Holder</th><th>Method</th><th class="r">Amount</th></tr>`+R.pay.map(x=>`<tr><td>${fd(x.date)}</td><td>${E(x.p.name)}</td><td>${E(x.mode)}</td><td class="r">${N(x.amt)}</td></tr>`).join(''))}
-${R.ln.length?t('Loans provided by Haji Ahmad Raza (recoverable – separate from premium)',`<tr><th>Date</th><th>Holder</th><th class="r">Loan</th><th class="r">Recovered</th></tr>`+R.ln.map(x=>`<tr class="ln"><td>${fd(x.date)}</td><td>${E(x.p.name)}</td><td class="r">${N(x.amt)}</td><td class="r">${N(x.rec)}</td></tr>`).join('')):''}
-${rcFoot()}</div>`)}
-function repWa(){const R=rep(),S=sm(R);const t=`*State Life Hub – Report*\n${rl()}\n\nPolicies registered: ${S.n}\nPremium: ${N(S.prem)}\nPremium received: ${N(S.sub)}\nPending: ${N(S.pe)}\nLoans provided by Haji Ahmad Raza: ${N(S.ln)}\nCommission: ${N(S.cm)}\n\n*Policies*\n`+(R.pol.map(p=>`${p.id} | ${p.name} | ${p.no} | ${N(p.prem)}`).join('\n')||'—')+`\n\n${PH}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-function repCsv(){const R=rep(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',r=[['Period',rl()],[],['POLICIES'],['Date','Record No','Holder','Policy No','Status','Premium','Pending']];
-R.pol.forEach(p=>r.push([pdOf(p),p.id,p.name,p.no,p.status,p.prem,pend(p)]));r.push([],['PREMIUM RECEIVED'],['Date','Record No','Holder','Policy No','Method','Amount']);R.pay.forEach(x=>r.push([x.date,x.p.id,x.p.name,x.p.no,x.mode,x.amt]));
-r.push([],['LOANS PROVIDED BY HAJI AHMAD RAZA'],['Date','Record No','Holder','Loan','Recovered']);R.ln.forEach(x=>r.push([x.date,x.p.id,x.p.name,x.amt,x.rec||0]));dl('StateLife-report-'+today()+'.csv','﻿'+r.map(a=>a.map(q).join(',')).join('\n'),'text/csv')}
+<div class="ib"><div><small>Policies registered</small><b>${S.n}</b></div><div><small>Premium</small><b>${N(S.prem)}</b></div><div><small>Received</small><b>${N(S.sub)}</b></div><div><small>Pending</small><b>${N(S.pe)}</b></div><div><small>Loans</small><b>${N(S.ln)}</b></div><div><small>Commission</small><b>${N(S.cm)}</b></div></div>
+${t('Policies',`<tr><th>Date</th><th>No.</th><th>Member</th><th>Holder</th><th>Type</th><th class="r">Premium</th></tr>`+R.pol.map(p=>`<tr><td>${fd(pdOf(p))}</td><td>${E(p.id)}</td><td>${E(getM(p.memberId).name)}</td><td>${E(p.name)}</td><td>${E(p.category)}</td><td class="r">${N(p.prem)}</td></tr>`).join(''))}${rcFoot()}</div>`)}
+function repWa(){const R=rep(),S=sm(R);const t=`*State Life Hub – Report*\n${rl()}\nPolicies: ${S.n} | Premium: ${N(S.prem)} | Received: ${N(S.sub)} | Pending: ${N(S.pe)}\n\n${PH}`;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function repCsv(){const R=rep(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',r=[['Period',rl()],['Date','Record No','Member','Holder','Category','Frequency','Policy No','Status','Premium','Pending']];
+R.pol.forEach(p=>r.push([pdOf(p),p.id,getM(p.memberId).name,p.name,p.category,p.freq,p.no,p.status,p.prem,pend(p)]));dl('StateLife-report-'+today()+'.csv','﻿'+r.map(a=>a.map(q).join(',')).join('\n'),'text/csv')}
 
-/* ---------- policy list & search ---------- */
-function plist(){const q=Q.toLowerCase().trim(),qd=q.replace(/\D/g,'');
-const L=D.policies.filter(p=>{if(LF){if(ST.includes(LF)){if(p.status!==LF)return false}else if(LF==='full'){if(pend(p)>0)return false}else if(LF==='due'){if(!(pend(p)>0))return false}else if(LF==='loan'){if(!(loanO(p)>0))return false}}
-if(!q)return true;const cell=String(p.cell||'').replace(/\D/g,'');return [p.id,p.name,p.no,p.cell].join(' ').toLowerCase().includes(q)||(qd.length>=3&&cell.includes(qd))});
-const FL=[['','All'],...ST.map(s=>[s,s]),['full','Fully paid'],['due','Payment due'],['loan','Has loan']];
-$('#app').innerHTML=`<div class="card"><input id="q" placeholder="Search by name, policy no., record no. (STI…) or cell" value="${E(Q)}" oninput="Q=this.value;plist();$('#q').focus();$('#q').setSelectionRange(Q.length,Q.length)">
-<div class="chips">${FL.map(([k,v])=>`<button class="chip ${LF===k?'on':''}" onclick="LF=${A(k)};plist()">${v}</button>`).join('')}</div>
-<p style="margin:6px 0 8px;color:var(--m);font-size:13px">${L.length} of ${D.policies.length} record(s)</p>
-${L.length?tb([['No.'],['Name'],['Policy'],['Status'],['Premium','r'],['Received','r'],['Balance','r'],['Loan','r']],L.map(p=>({go:`openP(${A(p.id)})`,c:[E(p.id),`<b>${E(p.name)}</b>`,E(p.no),stb(p.status),N(p.prem),N(paid(p)),pend(p)?`<span class="tag tr">${N(pend(p))} due</span>`:'<span class="tag tg">Fully paid</span>',loanO(p)>0?`<span class="tag ty">${N(loanO(p))}</span>`:''] }))):'<div class="empty">No policies found. Add one from “New Policy”.</div>'}</div>`}
+/* ---------- policy list ---------- */
+function plist(){
+  const q=Q.toLowerCase().trim(),qd=q.replace(/\D/g,'');
+  const L=byM().filter(p=>{
+    if(LF){if(ST.includes(LF)){if(p.status!==LF)return false}else if(LF==='full'){if(pend(p)>0)return false}else if(LF==='due'){if(!(pend(p)>0))return false}else if(LF==='loan'){if(!(loanO(p)>0))return false}else if(CATS.includes(LF)){if(p.category!==LF)return false}}
+    if(!q)return true;const cell=String(p.cell||'').replace(/\D/g,'');
+    return [p.id,p.name,p.no,p.cell,getM(p.memberId).name].join(' ').toLowerCase().includes(q)||(qd.length>=3&&cell.includes(qd));
+  });
+  const FL=[['','All'],...ST.map(s=>[s,s]),['Conventional','Conventional'],['Takaful','Takaful'],['full','Fully paid'],['due','Payment due'],['loan','Has loan']];
+  $('#app').innerHTML=`<div class="card"><input id="q" placeholder="Search by name, policy no., record no., member or cell" value="${E(Q)}" oninput="Q=this.value;plist();$('#q').focus();$('#q').setSelectionRange(Q.length,Q.length)">
+  ${memberChips('plist')}
+  <div class="chips">${FL.map(([k,v])=>`<button class="chip ${LF===k?'on':''}" onclick="LF=${A(k)};plist()">${v}</button>`).join('')}</div>
+  <p style="margin:6px 0 8px;color:var(--m);font-size:13px">${L.length} of ${byM().length} record(s)</p>
+  ${L.length?tb([['No.'],['Member'],['Name'],['Policy'],['Type'],['Freq'],['Status'],['Premium','r'],['Balance','r'],['Loan','r']],L.map(p=>({go:`openP(${A(p.id)})`,c:[E(p.id),E(getM(p.memberId).name),`<b>${E(p.name)}</b>`,E(p.no||'—'),ctb(p.category),E(p.freq),stb(p.status),N(p.prem),pend(p)?`<span class="tag tr">${N(pend(p))} due</span>`:'<span class="tag tg">Paid</span>',loanO(p)>0?`<span class="tag ty">${N(loanO(p))}</span>`:'']}))):'<div class="empty">No policies found.</div>'}</div>`;
+}
 
 /* ---------- add / edit policy ---------- */
-const blank=()=>({id:nextId(),name:'',no:'',cell:'',addr:'',prem:'',pdate:today(),status:'Document Pending',type:'full',hasLoan:false,pay:[{date:today(),amt:'',mode:'Bank Transfer'}],loans:[]});
+const blank=()=>({id:nextId(),memberId:MF||D.members[0].id,category:'Conventional',freq:'Annual',name:'',no:'',cell:'',addr:'',prem:'',pdate:today(),status:'Document Pending',type:'full',hasLoan:false,pay:[{date:today(),amt:'',mode:'Bank Transfer'}],loans:[]});
 const mopts=v=>{const a=MODES.includes(v)||!v?MODES:[v,...MODES];return a.map(m=>`<option ${m===(v||'Bank Transfer')?'selected':''}>${E(m)}</option>`).join('')};
-function startEdit(id){const p=get(id);if(!p)return;dr=cl(p);dr.pdate=pdOf(p)||today();dr.addr=p.addr||'';dr.cell=p.cell||'';dr.no=p.no||'';dr.name=p.name||'';dr.status=ST.includes(p.status)?p.status:'In Process';dr0=JSON.stringify(dr);editId=id;back={tab:tab==='add'?'list':tab,open:id};closeM(true);tab='add';render()}
-function add(){if(!dr){dr=blank();dr0=JSON.stringify(dr)}
-const isE=!!editId,full=!isE&&dr.type==='full',p0=dr.pay[0]||{};
-let pay='',loan='';
-if(!isE){pay=`<div class="seg"><label class="${full?'on':''}"><input type="radio" name="ty" ${full?'checked':''} onchange="setType('full')">Full Paid</label><label class="${full?'':'on'}"><input type="radio" name="ty" ${full?'':'checked'} onchange="setType('inst')">In Installments</label></div>
-<div class="row">${full?'':`<div><label>First installment amount (Rs)</label><input id="p0a" type="number" inputmode="numeric" value="${E(p0.amt)}" oninput="sp(0,'amt',this.value)"></div>`}<div><label>Payment date</label><input type="date" value="${E(p0.date)}" oninput="sp(0,'date',this.value)"></div><div><label>Payment method</label><select onchange="sp(0,'mode',this.value)">${mopts(p0.mode)}</select></div></div>`;
- if(!full)loan=`<div class="seg" style="margin-top:12px"><label class="${dr.hasLoan?'on':''}"><input type="checkbox" ${dr.hasLoan?'checked':''} onchange="setLoan(this.checked)">Loan Provided by Haji Ahmad Raza (Recoverable)</label></div>`+(dr.hasLoan?`<div class="row"><div><label>Loan amount (Rs)</label><input id="l0a" type="number" inputmode="numeric" value="${E(dr.loans[0].amt)}" oninput="sl(0,'amt',this.value)"></div><div><label>Loan date</label><input type="date" value="${E(dr.loans[0].date)}" oninput="sl(0,'date',this.value)"></div></div>`:'')}
-else{pay=dr.pay.map((x,i)=>`<div class="lrow"><div class="row"><div><label>Payment date</label><input type="date" value="${E(x.date)}" oninput="sp(${i},'date',this.value)"></div><div><label>Amount (Rs)</label><input type="number" inputmode="numeric" value="${E(x.amt)}" oninput="sp(${i},'amt',this.value)"></div><div><label>Method</label><select onchange="sp(${i},'mode',this.value)">${mopts(x.mode)}</select></div></div><button class="d" onclick="rmPay(${i})">Remove payment</button></div>`).join('')||'<div class="empty">No payments recorded.</div>';
- pay+=`<button class="g" onclick="addPayRow()">+ Add payment</button>`;
- if(dr.loans.length||(+dr.prem||0)>sum(dr.pay)){loan=`<h3>Loan Provided by Haji Ahmad Raza (Recoverable)</h3>`+dr.loans.map((x,i)=>`<div class="lrow"><div class="row"><div><label>Loan date</label><input type="date" value="${E(x.date)}" oninput="sl(${i},'date',this.value)"></div><div><label>Loan amount (Rs)</label><input type="number" inputmode="numeric" value="${E(x.amt)}" oninput="sl(${i},'amt',this.value)"></div><div><label>Recovered so far (Rs)</label><input type="number" inputmode="numeric" value="${E(x.rec||0)}" oninput="sl(${i},'rec',this.value)"></div></div><button class="d" onclick="rmLoan(${i})">Remove loan</button></div>`).join('')+`<button class="g" onclick="addLoanRow()">+ Add loan</button>`}}
-$('#app').innerHTML=`<div class="card"><h2>${isE?'Edit Details':'New Policy'} · ${E(dr.id)}</h2><div id="err" class="err" style="display:none"></div>
-<h3>Policy information</h3><div class="row">
-<div><label>Policy holder name *</label><input id="n" value="${E(dr.name)}" oninput="sv('name',this.value)"></div><div><label>Policy number *</label><input id="no" value="${E(dr.no)}" oninput="sv('no',this.value)"></div>
-<div><label>Cell number</label><input id="c" type="tel" value="${E(dr.cell)}" oninput="sv('cell',this.value)"></div><div><label>First-year annual premium (Rs) *</label><input id="pr" type="number" inputmode="numeric" value="${E(dr.prem)}" oninput="sv('prem',this.value);calc()"></div>
-<div><label>Policy date *</label><input id="pdt" type="date" value="${E(dr.pdate)}" oninput="sv('pdate',this.value)"></div><div><label>Policy status</label><select id="st" onchange="sv('status',this.value)">${ST.map(s=>`<option ${s===dr.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
-<label>Address</label><textarea id="a" rows="2" oninput="sv('addr',this.value)">${E(dr.addr)}</textarea>
-<h3>${isE?'Premium payments received':'Payment'}</h3>${pay}<div id="rem" class="note"></div>${loan}
-<div class="bar"><button class="p" onclick="saveP()">${isE?'Save Changes':'Save Policy'}</button><button class="g" onclick="cancelE()">Cancel</button></div></div>`;calc()}
+function startEdit(id){const p=get(id);if(!p)return;dr=cl(p);dr.pdate=pdOf(p)||today();dr.addr=p.addr||'';dr.cell=p.cell||'';dr.no=p.no||'';dr.name=p.name||'';dr.status=ST.includes(p.status)?p.status:'In Process';dr.freq=FREQS.includes(p.freq)?p.freq:'Annual';dr.category=CATS.includes(p.category)?p.category:'Conventional';dr.memberId=p.memberId||D.members[0].id;dr0=JSON.stringify(dr);editId=id;back={tab:tab==='add'?'list':tab,open:id};closeM(true);tab='add';render()}
+function add(){
+  if(!dr){dr=blank();dr0=JSON.stringify(dr)}
+  const isE=!!editId,full=!isE&&dr.type==='full',p0=dr.pay[0]||{};
+  let pay='',loan='';
+  if(!isE){
+    pay=`<div class="seg"><label class="${full?'on':''}"><input type="radio" name="ty" ${full?'checked':''} onchange="setType('full')">Full Paid</label><label class="${full?'':'on'}"><input type="radio" name="ty" ${full?'':'checked'} onchange="setType('inst')">In Installments</label></div>
+    <div class="row">${full?'':`<div><label>First installment amount (Rs)</label><input id="p0a" type="number" inputmode="numeric" value="${E(p0.amt)}" oninput="sp(0,'amt',this.value)"></div>`}<div><label>Payment date</label><input type="date" value="${E(p0.date)}" oninput="sp(0,'date',this.value)"></div><div><label>Payment method</label><select onchange="sp(0,'mode',this.value)">${mopts(p0.mode)}</select></div></div>`;
+    if(!full)loan=`<div class="seg" style="margin-top:12px"><label class="${dr.hasLoan?'on':''}"><input type="checkbox" ${dr.hasLoan?'checked':''} onchange="setLoan(this.checked)">Loan Provided by Haji Ahmad Raza (Recoverable)</label></div>`+(dr.hasLoan?`<div class="row"><div><label>Loan amount (Rs)</label><input id="l0a" type="number" inputmode="numeric" value="${E(dr.loans[0].amt)}" oninput="sl(0,'amt',this.value)"></div><div><label>Loan date</label><input type="date" value="${E(dr.loans[0].date)}" oninput="sl(0,'date',this.value)"></div></div>`:'');
+  }else{
+    pay=dr.pay.map((x,i)=>`<div class="lrow"><div class="row"><div><label>Payment date</label><input type="date" value="${E(x.date)}" oninput="sp(${i},'date',this.value)"></div><div><label>Amount (Rs)</label><input type="number" inputmode="numeric" value="${E(x.amt)}" oninput="sp(${i},'amt',this.value)"></div><div><label>Method</label><select onchange="sp(${i},'mode',this.value)">${mopts(x.mode)}</select></div></div><button class="d" onclick="rmPay(${i})">Remove payment</button></div>`).join('')||'<div class="empty">No payments recorded.</div>';
+    pay+=`<button class="g" onclick="addPayRow()">+ Add payment</button>`;
+  }
+  $('#app').innerHTML=`<div class="card"><h2>${isE?'Edit Details':'New Policy'} · ${E(dr.id)}</h2><div id="err" class="err" style="display:none"></div>
+  <h3>Policy information</h3><div class="row">
+  <div><label>Sales Member (SR)</label><select onchange="sv('memberId',this.value)">${D.members.map(m=>`<option value="${E(m.id)}" ${m.id===dr.memberId?'selected':''}>${E(m.name)}</option>`).join('')}</select></div>
+  <div><label>Category (Takaful / Conventional)</label><select onchange="sv('category',this.value)">${CATS.map(c=>`<option ${c===dr.category?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div><label>Policy holder name *</label><input id="n" value="${E(dr.name)}" oninput="sv('name',this.value)"></div>
+  <div><label>Policy number (optional – can be added later)</label><input id="no" value="${E(dr.no)}" oninput="sv('no',this.value)"></div>
+  <div><label>Cell number</label><input id="c" type="tel" value="${E(dr.cell)}" oninput="sv('cell',this.value)"></div>
+  <div><label>Premium frequency</label><select onchange="sv('freq',this.value)">${FREQS.map(f=>`<option ${f===dr.freq?'selected':''}>${f}</option>`).join('')}</select></div>
+  <div><label>First-year premium (Rs) *</label><input id="pr" type="number" inputmode="numeric" value="${E(dr.prem)}" oninput="sv('prem',this.value);calc()"></div>
+  <div><label>Policy date *</label><input id="pdt" type="date" value="${E(dr.pdate)}" oninput="sv('pdate',this.value)"></div>
+  <div><label>Policy status</label><select id="st" onchange="sv('status',this.value)">${ST.map(s=>`<option ${s===dr.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
+  <label>Address</label><textarea id="a" rows="2" oninput="sv('addr',this.value)">${E(dr.addr)}</textarea>
+  <h3>${isE?'Premium payments received':'Payment'}</h3>${pay}<div id="rem" class="note"></div>${loan}
+  <div class="bar"><button class="p" onclick="saveP()">${isE?'Save Changes':'Save Policy'}</button><button class="g" onclick="cancelE()">Cancel</button></div></div>`;calc();
+}
 const sv=(k,v)=>{dr[k]=v},sp=(i,k,v)=>{dr.pay[i][k]=v;calc()},sl=(i,k,v)=>{dr.loans[i][k]=v};
 function calc(){const b=$('#rem');if(!b||!dr)return;const pr=+dr.prem||0,full=!editId&&dr.type==='full',got=full?pr:sum(dr.pay);
-b.innerHTML=full?`Full first-year premium <b>${N(pr)}</b> will be recorded as received (Premium Received).`:`Premium received: <b>${N(got)}</b> · Remaining amount: <b style="color:${pr-got>0?'var(--r)':'var(--ok)'}">${N(Math.max(0,pr-got))}</b>${pr&&got>pr?' <span style="color:var(--r)">(received is more than the premium)</span>':''}`}
+b.innerHTML=full?`Full premium <b>${N(pr)}</b> (${E(dr.freq)}) will be recorded as received.`:`Premium received: <b>${N(got)}</b> · Remaining: <b style="color:${pr-got>0?'var(--r)':'var(--ok)'}">${N(Math.max(0,pr-got))}</b>`}
 function setType(t){dr.type=t;if(t==='full'){dr.hasLoan=false;dr.loans=[]}add()}
 function setLoan(c){dr.hasLoan=c;dr.loans=c?[{date:today(),amt:'',rec:0}]:[];add()}
 function addPayRow(){dr.pay.push({date:today(),amt:'',mode:'Bank Transfer'});add()}
 function rmPay(i){dr.pay.splice(i,1);add()}
-function addLoanRow(){dr.loans.push({date:today(),amt:'',rec:0,by:LENDER});add()}
-function rmLoan(i){dr.loans.splice(i,1);add()}
 function ferr(m,id){const b=$('#err');if(b){b.textContent=m;b.style.display='block';b.scrollIntoView({block:'center'})}if(id&&$('#'+id))$('#'+id).focus()}
-function saveP(){const n=(dr.name||'').trim(),no=(dr.no||'').trim(),pr=+dr.prem,isE=!!editId,full=!isE&&dr.type==='full';
-if(!n)return ferr('Please enter the policy holder name.','n');if(!no)return ferr('Please enter the policy number.','no');if(!(pr>0))return ferr('Please enter the first-year annual premium.','pr');if(!dr.pdate)return ferr('Please select the policy date.','pdt');
-let cp,cL;
-if(full){cp=[{date:dr.pay[0].date||today(),amt:pr,mode:dr.pay[0].mode||'Bank Transfer'}];cL=[]}
-else{if(dr.pay.some(x=>(+x.amt||0)<0))return ferr('Payment amounts cannot be negative.');cp=dr.pay.map(x=>Object.assign({},x,{date:x.date||today(),amt:+x.amt||0,mode:x.mode||'Bank Transfer'})).filter(x=>x.amt>0);
- for(const x of dr.loans){const a=+x.amt||0,r=+x.rec||0;if(!(a>0))return ferr('Please enter the loan amount, or remove the empty loan.');if(r<0||r>a)return ferr('Recovered amount must be between 0 and the loan amount.')}
- cL=dr.loans.map(x=>Object.assign({},x,{date:x.date||today(),amt:+x.amt||0,by:LENDER,rec:+x.rec||0}))}
-if(sum(cp)>pr&&!confirm(`Payments received (${N(sum(cp))}) are more than the premium (${N(pr)}). Save anyway?`))return;
-let p=get(dr.id);if(isE&&!p)return ferr('This record no longer exists.');
-if(isE){const lost=Math.max(0,p.pay.filter(x=>+x.amt>0).length-cp.length)+Math.max(0,p.loans.length-cL.length);if(lost&&!confirm(`You removed ${lost} payment/loan entr${lost>1?'ies':'y'}. These will be permanently deleted when you save. Continue?`))return}
-if(D.policies.some(q=>q.id!==dr.id&&String(q.no).trim()===no)&&!confirm(`Another record already uses policy number ${no}. Save anyway?`))return;
-if(!p){p={id:dr.id,pay:[],loans:[],comm:{amt:'',date:''}};D.policies.push(p)}
-Object.assign(p,{pdate:dr.pdate,name:n,no,cell:(dr.cell||'').trim(),addr:(dr.addr||'').trim(),prem:pr,status:dr.status,pay:cp,loans:cL});
-save();const id=p.id,bk=back;dr=null;editId=null;back=null;tab=bk&&bk.tab&&bk.tab!=='add'?bk.tab:'list';render();openP(id);toast(isE?'Changes saved':'Policy saved')}
+function saveP(){
+  const n=(dr.name||'').trim(),no=(dr.no||'').trim(),pr=+dr.prem,isE=!!editId,full=!isE&&dr.type==='full';
+  if(!n)return ferr('Please enter the policy holder name.','n');
+  if(!(pr>0))return ferr('Please enter the premium amount.','pr');
+  if(!dr.pdate)return ferr('Please select the policy date.','pdt');
+  let cp,cL;
+  if(full){cp=[{date:dr.pay[0].date||today(),amt:pr,mode:dr.pay[0].mode||'Bank Transfer'}];cL=[]}
+  else{
+    if(dr.pay.some(x=>(+x.amt||0)<0))return ferr('Payment amounts cannot be negative.');
+    cp=dr.pay.map(x=>Object.assign({},x,{date:x.date||today(),amt:+x.amt||0,mode:x.mode||'Bank Transfer'})).filter(x=>x.amt>0);
+    for(const x of dr.loans){const a=+x.amt||0,r=+x.rec||0;if(!(a>0))return ferr('Enter the loan amount or remove the empty loan.');if(r<0||r>a)return ferr('Recovered must be between 0 and loan amount.')}
+    cL=dr.loans.map(x=>Object.assign({},x,{date:x.date||today(),amt:+x.amt||0,by:LENDER,rec:+x.rec||0}));
+  }
+  if(no&&D.policies.some(q=>q.id!==dr.id&&String(q.no).trim()===no)&&!confirm(`Another record already uses policy number ${no}. Save anyway?`))return;
+  let p=get(dr.id);if(!p){p={id:dr.id,pay:[],loans:[],comm:{amt:'',date:''}};D.policies.push(p)}
+  Object.assign(p,{memberId:dr.memberId||D.members[0].id,category:dr.category||'Conventional',freq:dr.freq||'Annual',pdate:dr.pdate,name:n,no,cell:(dr.cell||'').trim(),addr:(dr.addr||'').trim(),prem:pr,status:dr.status,pay:cp,loans:cL});
+  save();const id=p.id,bk=back;dr=null;editId=null;back=null;tab=bk&&bk.tab&&bk.tab!=='add'?bk.tab:'list';render();openP(id);toast(isE?'Changes saved':'Policy saved');
+}
 function cancelE(){if(dirty()&&!confirm('Discard your unsaved changes?'))return;const bk=back||{tab:'list'};dr=null;editId=null;back=null;tab=bk.tab&&bk.tab!=='add'?bk.tab:'list';render();if(bk.open&&get(bk.open))openP(bk.open)}
 
 /* ---------- policy details ---------- */
-function openP(id){cur=id;const p=get(id);if(!p)return;const pe=pend(p),L=p.loans||[];
-const payRows=p.pay.length?p.pay.map((x,i)=>({c:[fd(x.date),E(x.mode),N(x.amt),`<button class="d" style="margin:0;padding:4px 10px;min-height:34px" onclick="del('pay',${i})">✕</button>`]})):[];
-$('#md').innerHTML=`<button class="x" onclick="closeM()">×</button><h2>${E(p.id)} · ${E(p.name)}</h2>
-<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">${stb(p.status)}${pe?`<span class="tag tr">Payment due</span>`:'<span class="tag tg">Fully paid</span>'}${loanO(p)>0?'<span class="tag ty">Loan outstanding</span>':''}</div>
-<div>Policy <b>${E(p.no)}</b> · ${E(p.cell)||'—'} · Policy date ${fd(pdOf(p))||'—'}<br>${E(p.addr)||''}</div>
-<div class="grid" style="margin:10px 0"><div class="stat"><b>${N(p.prem)}</b><span>1st year premium</span></div><div class="stat grn"><b>${N(paid(p))}</b><span>Premium Received</span></div>${pe?`<div class="stat red"><b>${N(pe)}</b><span>Remaining amount</span></div>`:''}${L.length?`<div class="stat gold"><b>${N(loanO(p))}</b><span>Recoverable loan outstanding</span></div>`:''}</div>
-<label>Status</label><select onchange="setSt(this.value)" style="max-width:260px">${ST.map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select>
-<div style="margin-top:8px"><button class="p" onclick="rcpt(${A(p.id)})">🧾 Receipt / Payment Record</button><button class="s" onclick="startEdit(${A(p.id)})">✏️ Edit Details</button><button class="d" onclick="delP(${A(p.id)})">Delete policy</button></div>
-<h3>Premium received (payment history)</h3>${payRows.length?tb([['Date'],['Method'],['Amount','r'],['']],payRows):'<div class="empty">No payments yet.</div>'}
-${pe>0?`<div class="row"><div><label>Date</label><input type="date" id="d1" value="${today()}"></div><div><label>Amount</label><input type="number" inputmode="numeric" id="a1" value="${pe}"></div><div><label>Method</label><select id="m1">${mopts('Bank Transfer')}</select></div></div><button class="p" onclick="addPay()">Add installment</button>`:''}
-${L.length?`<h3>Loan Provided by Haji Ahmad Raza (Recoverable)</h3>${tb([['Date'],['Loan','r'],['Recovered','r'],['Outstanding','r'],['']],L.map((x,i)=>({c:[fd(x.date),N(x.amt),N(x.rec),`<b style="color:#8a6d00">${N(lo(x))}</b>`,`<button class="p" style="margin:0 4px 0 0;padding:4px 10px;min-height:34px" onclick="loanDlg(${A(p.id)},${i})">Edit</button><button class="d" style="margin:0;padding:4px 10px;min-height:34px" onclick="loanDel(${A(p.id)},${i})">✕</button>`]})))}`:''}
-${L.length||pe>0?`<div><button class="g" onclick="loanDlg(${A(p.id)},-1)">+ Add loan (Haji Ahmad Raza)</button></div>`:''}`;
-$('#ov').classList.add('on')}
+function openP(id){
+  cur=id;const p=get(id);if(!p)return;const pe=pend(p),L=p.loans||[],m=getM(p.memberId);
+  const payRows=p.pay.length?p.pay.map((x,i)=>({c:[fd(x.date),E(x.mode),N(x.amt),`<button class="d" style="margin:0;padding:4px 10px;min-height:34px" onclick="del('pay',${i})">✕</button>`]})):[];
+  $('#md').innerHTML=`<button class="x" onclick="closeM()">×</button><h2>${E(p.id)} · ${E(p.name)}</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">${stb(p.status)}${ctb(p.category)}<span class="tag">${E(p.freq)}</span>${pe?`<span class="tag tr">Due</span>`:'<span class="tag tg">Paid</span>'}</div>
+  <div>Member: <b>${E(m.name)}</b> · Policy <b>${E(p.no||'Pending')}</b> · ${E(p.cell)||'—'} · Date ${fd(pdOf(p))||'—'}</div>
+  <div class="grid" style="margin:10px 0"><div class="stat"><b>${N(p.prem)}</b><span>Premium (${E(p.freq)})</span></div><div class="stat grn"><b>${N(paid(p))}</b><span>Received</span></div>${pe?`<div class="stat red"><b>${N(pe)}</b><span>Remaining</span></div>`:''}${L.length?`<div class="stat gold"><b>${N(loanO(p))}</b><span>Loan o/s</span></div>`:''}</div>
+  <div style="margin-top:8px"><button class="p" onclick="rcpt(${A(p.id)})">🧾 Receipt</button><button class="s" onclick="startEdit(${A(p.id)})">✏️ Edit</button><button class="d" onclick="delP(${A(p.id)})">Delete</button></div>
+  <h3>Payments</h3>${payRows.length?tb([['Date'],['Method'],['Amount','r'],['']],payRows):'<div class="empty">No payments yet.</div>'}
+  ${pe>0?`<div class="row"><div><label>Date</label><input type="date" id="d1" value="${today()}"></div><div><label>Amount</label><input type="number" inputmode="numeric" id="a1" value="${pe}"></div><div><label>Method</label><select id="m1">${mopts('Bank Transfer')}</select></div></div><button class="p" onclick="addPay()">Add installment</button>`:''}`;
+  $('#ov').classList.add('on');
+}
 function closeM(skip){$('#ov').classList.remove('on');cur=null;if(!skip)refresh()}
 function closeD(){$('#ov2').classList.remove('on');$('#md2').innerHTML=''}
-function setSt(s){const p=get(cur);if(p&&ST.includes(s)){p.status=s;save();openP(cur);toast('Status updated')}}
 function addPay(){const a=+$('#a1').value;if(!(a>0))return alert('Enter the amount received.');get(cur).pay.push({date:$('#d1').value||today(),amt:a,mode:$('#m1').value});save();openP(cur);toast('Payment added')}
-function del(k,i){const p=get(cur),x=p[k][i];if(confirm(`Remove this payment of ${N(x.amt)} (${fd(x.date)}, ${x.mode}) from ${p.name}?\n\nThis cannot be undone.`)){p[k].splice(i,1);save();openP(cur)}}
-function delP(id){const p=get(id);if(confirm(`Delete the whole policy record of ${p.name} (${p.id}, policy ${p.no}) including all its payments and loans?\n\nThis cannot be undone. Make sure you have a backup.`)){D.policies=D.policies.filter(p=>p.id!==id);save();closeM();toast('Policy deleted')}}
+function del(k,i){const p=get(cur),x=p[k][i];if(confirm(`Remove this payment of ${N(x.amt)}?`)){p[k].splice(i,1);save();openP(cur)}}
+function delP(id){const p=get(id);if(confirm(`Delete policy record of ${p.name}?`)){D.policies=D.policies.filter(x=>x.id!==id);save();closeM();toast('Policy deleted')}}
 
-/* ---------- receipt (preview → download PDF / print / cancel) ---------- */
+/* ---------- receipt ---------- */
 function rcHead(title,sub,rn){return `<div class="rh"><img src="logo.png" alt="State Life Hub"><div class="rtt"><h1>${title}</h1><div class="sub">${sub}</div>${rn===''?'':`<div class="rn"><span>Record No.</span><b>${E(rn)}</b><span>Date</span><b>${fd(today())}</b></div>`}</div></div>`}
 function rcFoot(){return `<div class="ft2"><div><div class="nm">Haji Ahmad Raza</div><div class="ln2">State Life Hub · Secure Today… Prosper Tomorrow</div></div><div class="ic"><a href="${WA}">${ICO.wa}WhatsApp: 0313-8888252</a><a href="${FB}">${ICO.fb}facebook.com/statelifehub</a><a href="${IG}">${ICO.ig}instagram.com/statelifehub</a></div></div><div class="ds">${E(DIS)}</div>`}
-function rcHtml(p){const pe=pend(p),L=p.loans||[];
-return `<div class="rc">${rcHead('PERSONAL PAYMENT RECORD','Summary of payments recorded by State Life Hub',p.id)}<div class="gl"></div>
-<div class="ib"><div><small>Policyholder</small><b>${E(p.name)}</b></div><div><small>Policy number</small><b>${E(p.no)}</b></div><div><small>Cell number</small><b>${E(p.cell)||'-'}</b></div><div><small>Annual premium (first year)</small><b>${N(p.prem)}</b></div></div>
-<h3>Premium Received – Payment History</h3><table><tr><th>#</th><th>Date</th><th>Payment method</th><th class="r">Amount (Rs)</th></tr>${p.pay.map((x,i)=>`<tr><td>${i+1}</td><td>${fd(x.date)}</td><td>${E(x.mode)}</td><td class="r"><b>${N(x.amt)}</b></td></tr>`).join('')||'<tr><td colspan="4">No payments recorded yet.</td></tr>'}</table>
-<div class="sm"><div><span>Annual premium (first year)</span><span>${N(p.prem)}</span></div><div><b class="gn">Total premium received</b><b class="gn">${N(paid(p))}</b></div>${pe?`<div><b class="rd">Remaining amount</b><b class="rd">${N(pe)}</b></div>`:`<div><i class="gn">Premium fully received</i><span></span></div>`}</div>
-${L.length?`<h3>Recoverable Loan – Provided by Haji Ahmad Raza</h3><p class="nt">Recorded separately. This is not part of the premium received and is not a payment to State Life.</p><table><tr><th>#</th><th>Loan date</th><th class="r">Loan (Rs)</th><th class="r">Recovered (Rs)</th><th class="r">Outstanding (Rs)</th></tr>${L.map((x,i)=>`<tr class="ln"><td>${i+1}</td><td>${fd(x.date)}</td><td class="r">${N(x.amt)}</td><td class="r">${N(x.rec)}</td><td class="r"><b class="go">${N(lo(x))}</b></td></tr>`).join('')}</table><div class="sm" style="background:#fbf6e4"><div><b class="go">Total outstanding loan</b><b class="go">${N(loanO(p))}</b></div></div>`:''}
-${rcFoot()}</div>`}
+function rcHtml(p){const pe=pend(p),L=p.loans||[],m=getM(p.memberId);
+return `<div class="rc">${rcHead('PERSONAL PAYMENT RECORD',`${p.category} · ${p.freq} · SR: ${m.name}`,p.id)}<div class="gl"></div>
+<div class="ib"><div><small>Policyholder</small><b>${E(p.name)}</b></div><div><small>Policy number</small><b>${E(p.no||'Pending')}</b></div><div><small>Cell</small><b>${E(p.cell)||'-'}</b></div><div><small>Premium (${E(p.freq)})</small><b>${N(p.prem)}</b></div></div>
+<h3>Payment History</h3><table><tr><th>#</th><th>Date</th><th>Method</th><th class="r">Amount (Rs)</th></tr>${p.pay.map((x,i)=>`<tr><td>${i+1}</td><td>${fd(x.date)}</td><td>${E(x.mode)}</td><td class="r"><b>${N(x.amt)}</b></td></tr>`).join('')||'<tr><td colspan="4">No payments.</td></tr>'}</table>
+<div class="sm"><div><span>Premium</span><span>${N(p.prem)}</span></div><div><b class="gn">Received</b><b class="gn">${N(paid(p))}</b></div>${pe?`<div><b class="rd">Remaining</b><b class="rd">${N(pe)}</b></div>`:''}</div>${rcFoot()}</div>`}
 function rcpt(id){const p=get(id);if(!p)return;const h=rcHtml(p);$('#rcpt').innerHTML=h;
-$('#md2').className='md wide';$('#md2').innerHTML=`<div class="rbar"><button class="p" onclick="rcptPdf(${A(id)})">⬇ Download Receipt (PDF)</button><button class="s" onclick="window.print()">🖨 Print Receipt</button><button class="g" onclick="closeD()">Cancel</button></div><div class="rwrap">${h}</div><p style="color:var(--m);font-size:12px;margin:8px 0 0">This is your personal payment record, not an official State Life receipt. Nothing is downloaded, printed or sent until you press a button.</p>`;$('#ov2').classList.add('on')}
+$('#md2').className='md wide';$('#md2').innerHTML=`<div class="rbar"><button class="p" onclick="rcptPdf(${A(id)})">⬇ Download PDF</button><button class="s" onclick="window.print()">🖨 Print</button><button class="g" onclick="closeD()">Cancel</button></div><div class="rwrap">${h}</div>`;$('#ov2').classList.add('on')}
 async function rcptPdf(id){const p=get(id);if(!p)return;try{
 if(!logoB){const r=await fetch('logo-receipt.jpg');if(!r.ok)throw new Error('logo missing');logoB=SLHPDF.jpegInfo(new Uint8Array(await r.arrayBuffer()))}
 const pe=pend(p),L=p.loans||[];
-const bytes=SLHPDF.build({id:p.id,date:fd(today()),name:p.name,no:p.no,cell:p.cell||'-',prem:N(p.prem),paid:N(paid(p)),pend:N(pe),pendRaw:pe,pay:p.pay.map(x=>({date:fd(x.date),mode:x.mode,amt:N(x.amt)})),loans:L.map(x=>({date:fd(x.date),amt:N(x.amt),rec:N(x.rec),out:N(lo(x))})),loanOut:N(loanO(p)),disclaimer:DIS},logoB);
-const nm=String(p.name).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download='StateLife-Record-'+p.id+(nm?'-'+nm:'')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('PDF downloaded')}catch(e){alert('Could not create the PDF: '+e.message)}}
+const bytes=SLHPDF.build({id:p.id,date:fd(today()),name:p.name,no:p.no||'Pending',cell:p.cell||'-',prem:N(p.prem),paid:N(paid(p)),pend:N(pe),pendRaw:pe,pay:p.pay.map(x=>({date:fd(x.date),mode:x.mode,amt:N(x.amt)})),loans:L.map(x=>({date:fd(x.date),amt:N(x.amt),rec:N(x.rec),out:N(lo(x))})),loanOut:N(loanO(p)),disclaimer:DIS},logoB);
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download='StateLife-Record-'+p.id+'.pdf';document.body.appendChild(a);a.click();a.remove();toast('PDF downloaded')}catch(e){alert('PDF error: '+e.message)}}
 
-/* ---------- commission (unchanged) ---------- */
-function comm(){const P=D.policies,by={};P.forEach(p=>{if(+p.comm.amt>0){const m=(p.comm.date||'').slice(0,7)||'No date';by[m]=(by[m]||0)+(+p.comm.amt)}});
-$('#app').innerHTML=`<div class="card"><h2>Commission</h2>${P.length?tb([['Policy No.'],['Holder'],['1st yr premium','r'],['Commission (Rs)'],['Date received']],P.map((p,i)=>({c:[E(p.no),E(p.name),N(p.prem),`<input type="number" inputmode="numeric" value="${E(p.comm.amt)}" onchange="D.policies[${i}].comm.amt=this.value;save();refresh()">`,`<input type="date" value="${E(p.comm.date)}" onchange="D.policies[${i}].comm.date=this.value;save();refresh()">`]}))):'<div class="empty">Add policies first.</div>'}</div>
-<div class="card"><h2>Monthly commission</h2>${Object.keys(by).length?`<table>${Object.keys(by).sort().reverse().map(m=>`<tr><td>${m==='No date'?m:new Date(m+'-01T00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</td><td class="r"><b>${N(by[m])}</b></td></tr>`).join('')}<tr><th>Total</th><th class="r">${N(Object.values(by).reduce((a,b)=>a+b,0))}</th></tr></table>`:'<div class="empty">Enter a commission amount and date to see monthly totals.</div>'}</div>`}
+/* ---------- commission ---------- */
+function comm(){const P=byM(),by={};P.forEach(p=>{if(+p.comm.amt>0){const m=(p.comm.date||'').slice(0,7)||'No date';by[m]=(by[m]||0)+(+p.comm.amt)}});
+$('#app').innerHTML=`<div class="card"><h2>Commission</h2>${memberChips('comm')}${P.length?tb([['Member'],['Policy No.'],['Holder'],['Type'],['Premium','r'],['Commission (Rs)'],['Date']],P.map(p=>{const idx=D.policies.indexOf(p);return{c:[E(getM(p.memberId).name),E(p.no||'—'),E(p.name),ctb(p.category),N(p.prem),`<input type="number" inputmode="numeric" value="${E(p.comm.amt)}" onchange="D.policies[${idx}].comm.amt=this.value;save();refresh()">`,`<input type="date" value="${E(p.comm.date)}" onchange="D.policies[${idx}].comm.date=this.value;save();refresh()">`]}})):'<div class="empty">Add policies first.</div>'}</div>`}
 
 /* ---------- backup / restore ---------- */
-function bak(){const fs=!window.showSaveFilePicker?'Not supported on this browser (use Share or Download below).':FH?(FS==='ok'?'Linked – saved automatically after every change.':FS==='perm'?'Linked but paused – tap Reconnect.':'Linked, but last save failed.'):'Not linked.';
-$('#app').innerHTML=`<div class="card"><h2>Keep your data safe</h2><p>Last backup: <b>${D.lastBackup?fd(D.lastBackup):'never'}</b> · ${D.changes||0} change(s) since then. Browser data can be cleared by mistake, so keep a backup file outside the browser.</p>
-<button class="p" onclick="shareB()">📤 Share backup (WhatsApp / Drive / Files)</button><button class="s" onclick="exp()">Download backup (.json)</button><button class="s" onclick="csv()">Download sheet (.csv)</button></div>
-<div class="card" style="border-color:var(--g)"><h2>Where is my data?</h2><p style="margin:0">All records are stored <b>only on this device, in this browser/app</b> (works fully offline). They are <b>not</b> synced between your phone and computer. To move data to another device, download a backup (.json) here and restore it on the other device.</p></div>
-${IP?`<div class="card"><h2>Install as an app</h2><p style="margin:0 0 6px">Install State Life Hub on this device for a full-screen, offline app.</p><button class="p" onclick="IP.prompt()">Install app</button></div>`:''}
-${window.showSaveFilePicker?`<div class="card"><h2>Auto-save to a file (computer)</h2><p>${fs}</p><p style="color:var(--m)">Pick a file in Documents or Google Drive; every change is written to it automatically.</p><button class="p" onclick="linkF()">Choose auto-save file</button>${FH&&FS==='perm'?'<button class="s" onclick="reco()">Reconnect</button>':''}</div>`:''}
-<div class="card"><h2>Restore</h2><label>Choose a backup file (replaces current data – your current data is kept as a safety copy first)</label><input type="file" accept=".json,application/json" onchange="imp(this.files[0])">
-${hasPre?`<p style="margin:12px 0 4px;color:var(--m)">A copy of your data exactly as it was before the upgrade is stored safely on this device.</p><button class="g" onclick="dlPre()">Download pre-upgrade backup</button>`:''}</div>`}
-async function linkF(){try{FH=await showSaveFilePicker({suggestedName:'StateLife-Records-AutoSave.json',types:[{accept:{'application/json':['.json']}}]});await iput('fh',FH);await fileSave();bak()}catch(e){}}
-async function reco(){try{await FH.requestPermission({mode:'readwrite'});await fileSave();bak()}catch(e){}}
-function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function bak(){const fs=!window.showSaveFilePicker?'Not supported on this browser.':FH?(FS==='ok'?'Linked':'Paused'):'Not linked.';
+$('#app').innerHTML=`<div class="card"><h2>Backup &amp; Restore</h2><p>Last backup: <b>${D.lastBackup?fd(D.lastBackup):'never'}</b> · ${D.changes||0} change(s).</p>
+<button class="p" onclick="shareB()">📤 Share backup</button><button class="s" onclick="exp()">Download (.json)</button><button class="s" onclick="csv()">Download (.csv)</button></div>
+<div class="card"><h2>Restore</h2><input type="file" accept=".json,application/json" onchange="imp(this.files[0])">
+${hasPre?`<button class="g" onclick="dlPre()">Download pre-upgrade backup</button>`:''}</div>`}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function mark(){D.lastBackup=today();D.changes=0;persist()}
 function exp(){mark();dl('StateLife-backup-'+today()+'.json',JSON.stringify(D),'application/json');bak()}
-async function dlPre(){let s=localStorage.getItem(K+'_premig');if(!s){const o=await iget('premig');if(o)s=JSON.stringify(o)}if(s)dl('StateLife-PRE-UPGRADE-backup.json',s,'application/json');else alert('No pre-upgrade copy found.')}
-async function shareB(){const f=new File([JSON.stringify(D)],'StateLife-backup-'+today()+'.json',{type:'application/json'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'State Life backup'});mark()}catch(e){}bak()}else exp()}
-function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',r=[['Record No','Name','Policy No','Cell','Address','Premium','Paid','Pending','Loan','Payments','Loans','Commission','Commission Date','Status','Policy Date','Loan Recovered','Loan Outstanding']];
-D.policies.forEach(p=>r.push([p.id,p.name,p.no,p.cell,p.addr,p.prem,paid(p),pend(p),loanT(p),p.pay.map(x=>fd(x.date)+' '+x.amt+' '+x.mode).join('; '),(p.loans||[]).map(x=>fd(x.date)+' '+x.amt+' '+LENDER).join('; '),p.comm.amt,p.comm.date,p.status,pdOf(p),loanR(p),loanO(p)]));
-dl('StateLife-records-'+today()+'.csv','﻿'+r.map(a=>a.map(q).join(',')).join('\n'),'text/csv')}
+async function dlPre(){let s=localStorage.getItem(K+'_premig');if(!s){const o=await iget('premig');if(o)s=JSON.stringify(o)}if(s)dl('StateLife-PRE-UPGRADE-backup.json',s,'application/json')}
+async function shareB(){const f=new File([JSON.stringify(D)],'StateLife-backup-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'State Life backup'});mark()}catch(e){}bak()}else exp()}
+function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',r=[['Record No','Member','Name','Category','Frequency','Policy No','Status','Premium','Paid','Pending']];
+D.policies.forEach(p=>r.push([p.id,getM(p.memberId).name,p.name,p.category,p.freq,p.no,p.status,p.prem,paid(p),pend(p)]));dl('StateLife-records-'+today()+'.csv','﻿'+r.map(a=>a.map(q).join(',')).join('\n'),'text/csv')}
 function imp(f){if(!f)return;const R=new FileReader();R.onload=async()=>{try{const d=JSON.parse(R.result);if(!d||!Array.isArray(d.policies))throw 0;
-if(confirm(`Replace current data (${D.policies.length} records) with this backup (${d.policies.length} records)?\n\nYour current data will be kept as a safety copy on this device first.`)){await iput('prerestore',JSON.parse(JSON.stringify(D)));try{localStorage.setItem(K+'_prerestore',JSON.stringify(D))}catch(e){}
-D=migrate(d);save();render();toast('Backup restored')}}catch(e){alert('Not a valid backup file.')}};R.readAsText(f)}
+if(confirm('Replace current data with this backup?')){await iput('prerestore',JSON.parse(JSON.stringify(D)));D=migrate(d);save();render();toast('Backup restored')}}catch(e){alert('Invalid backup file.')}};R.readAsText(f)}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(tab==='bak')bak()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ov2').classList.contains('on'))closeD();else if($('#ov').classList.contains('on'))closeM()}});
 init();
